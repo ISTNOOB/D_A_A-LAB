@@ -1,0 +1,45 @@
+#include<iostream>
+#include<algorithm>
+using namespace std;
+
+/* perform binary search */
+int binarySearch(int arr[], int first, int last, int num) {
+    if (first > last)
+        return -1;
+
+    int middle = (first + last) / 2;
+
+    if (arr[middle] == num)
+        return middle;
+
+    if (arr[middle] > num)
+        return binarySearch(arr, first, middle - 1, num);
+
+    return binarySearch(arr, middle + 1, last, num);
+}
+
+int main() {
+    int len, num;
+    cout << "Enter the Size: ";
+    cin >> len;
+    int arr[len];
+    cout << "Enter " << len << " Elements: ";
+    for(int i = 0; i < len; i++)
+        cin >> arr[i];
+
+    sort(arr,arr+len);
+    
+
+    // now back to binary search
+    cout << "\n\nEnter Element to be Searched: ";
+    cin >> num;
+
+    int result = binarySearch(arr, 0, len - 1, num);
+    if(result != -1)
+        cout << "\nThe search item " << num << " is found at Position " << result + 1;
+    else
+        cout << "\nThe search item " << num << " is not found in given Array.";
+
+    cout << endl<<endl<<endl;
+    return 0;
+}
